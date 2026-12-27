@@ -449,10 +449,7 @@
       "label": "På svenska",
       "icon": "🇸🇪",
       "hidden": true,
-      "games": [
-        "fossiljakt",
-        "udda-ut"
-      ]
+      "games": []
     }
   ],
   "games": [
@@ -536,7 +533,7 @@
       "title": "Odd Duck Out",
       "url": "https://kallejandersson.github.io/udda-ut/",
       "releaseDate": "2026-12-15",
-      "description": "Odd-one-out party game in Swedish. Kahoot-style party: one screen hosts, everyone votes on their phone. Modes: Flocken (vote with the majority), Domaren (guess the judge), Enstöring (be alone), Ledtråden (find the thing a clue is about), Guldägget (find the egg), Mix. Plus the original pass-the-phone mode. Alone: 15 clues with less and less time, with a world leaderboard.",
+      "description": "Odd-one-out party game. Kahoot-style party: one screen hosts, everyone votes on their phone. Modes: The Flock (vote with the majority), The Judge (guess the judge), Lone Unicorn (be alone), The Clue (find the thing a clue is about), The Golden Egg (find the egg), Mix. Plus the original pass-the-phone mode. Alone: 15 clues with less and less time, with a world leaderboard.",
       "status": "Playable",
       "priority": "",
       "mobile": "yes",
@@ -570,7 +567,7 @@
     },
     {
       "id": "fossiljakt",
-      "title": "Fossiljakt",
+      "title": "Fossil Hunt",
       "url": "https://kallejandersson.github.io/fossiljakt/",
       "releaseDate": "2026-12-15",
       "description": "Cozy fossil hunt: follow the detector, then dig carefully with spade, scraper and brush to fill your collector's book.",
@@ -2140,6 +2137,7 @@
     "squeaky-peek-party",
     "nothing-but-nest",
     "cotton-candy-toss",
+    "udda-ut",
     "drawbridge-rush",
     "odd-machine",
     "dust-bunny",
@@ -2149,7 +2147,6 @@
     "milky-wash",
     "the-peasants-bargain",
     "mazejogger",
-    "udda-ut",
     "fleece-to-fortune"
   ]
 }
