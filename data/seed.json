@@ -117,6 +117,7 @@
     "ice-to-meet-you",
     "conga-tulations",
     "milky-wash",
+    "axe-questions-later",
     "who-flops-first",
     "picnic-pack",
     "one-plank-short",
@@ -126,7 +127,7 @@
     "spice-shelf",
     "bear-minimum",
     "crumbs-after-dark",
-    "axe-questions-later"
+    "no-pop-intended"
   ],
   "pictures": [
     "fireworks",
@@ -189,7 +190,8 @@
         "crumbs-after-dark",
         "bank-holiday",
         "all-in-one-basket",
-        "milky-wash"
+        "milky-wash",
+        "no-pop-intended"
       ]
     },
     {
@@ -301,7 +303,8 @@
         "crumbs-after-dark",
         "bank-holiday",
         "all-in-one-basket",
-        "milky-wash"
+        "milky-wash",
+        "no-pop-intended"
       ]
     },
     {
@@ -2129,15 +2132,35 @@
       "comments": [],
       "addedAt": "2026-12-27T19:06:11.998Z",
       "addedBy": "Claude"
+    },
+    {
+      "id": "no-pop-intended",
+      "title": "No Pop Intended",
+      "url": "https://kallejandersson.github.io/nopopintended/",
+      "releaseDate": "2026-12-27",
+      "description": "A survival game on the skin of a soap bubble. You are a tiny water bear, and the bubble is your home. Soap runs down, the film dries out, and dandelion seeds, cactus spines and one curious cat are on their way. The colours show how thick the film is: black is about to burst. Carry soap from the drop below, mend the thin spots, and wet the places where something will touch, because what lands on a wet film slips right through. How far can you float?",
+      "status": "Playable",
+      "priority": "",
+      "mobile": "yes",
+      "categories": [
+        "Skill / action",
+        "Strategy",
+        "Endless"
+      ],
+      "ratings": {},
+      "comments": [],
+      "addedAt": "2026-12-27T20:20:41.724Z",
+      "addedBy": "Claude"
     }
   ],
   "lately": [
     "find-dermot",
+    "udda-ut",
     "hedgelight",
     "squeaky-peek-party",
     "nothing-but-nest",
+    "axe-questions-later",
     "cotton-candy-toss",
-    "udda-ut",
     "drawbridge-rush",
     "odd-machine",
     "dust-bunny",
@@ -2146,7 +2169,6 @@
     "conga-tulations",
     "milky-wash",
     "the-peasants-bargain",
-    "mazejogger",
-    "fleece-to-fortune"
+    "mazejogger"
   ]
 }
