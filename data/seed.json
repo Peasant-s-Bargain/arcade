@@ -128,7 +128,12 @@
     "picnic-pack",
     "to-dye-for",
     "bear-minimum",
-    "crumbs-after-dark"
+    "crumbs-after-dark",
+    "brass-dismissed",
+    "high-drama",
+    "moles-in-disguise",
+    "pizza-landed",
+    "sleepwalk-inn"
   ],
   "pictures": [
     "fireworks",
@@ -193,7 +198,12 @@
         "all-in-one-basket",
         "milky-wash",
         "no-pop-intended",
-        "say-cheese-eric"
+        "say-cheese-eric",
+        "brass-dismissed",
+        "high-drama",
+        "moles-in-disguise",
+        "pizza-landed",
+        "sleepwalk-inn"
       ]
     },
     {
@@ -255,7 +265,12 @@
         "bank-holiday",
         "all-in-one-basket",
         "milky-wash",
-        "say-cheese-eric"
+        "say-cheese-eric",
+        "brass-dismissed",
+        "high-drama",
+        "moles-in-disguise",
+        "pizza-landed",
+        "sleepwalk-inn"
       ]
     },
     {
@@ -308,7 +323,11 @@
         "all-in-one-basket",
         "milky-wash",
         "no-pop-intended",
-        "say-cheese-eric"
+        "say-cheese-eric",
+        "brass-dismissed",
+        "high-drama",
+        "moles-in-disguise",
+        "pizza-landed"
       ]
     },
     {
@@ -371,7 +390,12 @@
         "bank-holiday",
         "all-in-one-basket",
         "milky-wash",
-        "say-cheese-eric"
+        "say-cheese-eric",
+        "brass-dismissed",
+        "high-drama",
+        "moles-in-disguise",
+        "pizza-landed",
+        "sleepwalk-inn"
       ]
     },
     {
@@ -431,7 +455,8 @@
         "doors-and-snores",
         "bear-minimum",
         "bank-holiday",
-        "say-cheese-eric"
+        "say-cheese-eric",
+        "sleepwalk-inn"
       ]
     },
     {
@@ -2174,6 +2199,100 @@
       "ratings": {},
       "comments": [],
       "addedAt": "2026-12-28T20:47:20.520Z",
+      "addedBy": "Claude"
+    },
+    {
+      "id": "brass-dismissed",
+      "title": "Brass Dismissed",
+      "url": "https://kallejandersson.github.io/brassdismissed/",
+      "releaseDate": "2026-12-28",
+      "description": "A marching band comes down the theatre stairs, one step for every beat, and the baby elephant is asleep at the bottom. Throw sheet music on the beat to send the players home. Every player you send home takes an instrument out of the song, so the music gets quieter until you hear only the snoring.",
+      "status": "Playable",
+      "priority": "",
+      "mobile": "yes",
+      "categories": [
+        "Skill / action",
+        "Endless"
+      ],
+      "ratings": {},
+      "comments": [],
+      "addedAt": "2026-12-28T22:37:19.727Z",
+      "addedBy": "Claude"
+    },
+    {
+      "id": "high-drama",
+      "title": "High Drama",
+      "url": "https://kallejandersson.github.io/highdrama/",
+      "releaseDate": "2026-12-28",
+      "description": "A small frog has one job: bring the opera star her tea. But she sits high above the stage on a cardboard moon, and she is throwing the furniture. Catch trunks, sofas, ladders and pianos and stack them into your own way up, dodge the cactuses, anvils and chandeliers, find the gap in her high notes, and stay ahead of the painted waves. Every catch makes the applause worth more. Six acts with their own scenery, and she is never happy with the tea.",
+      "status": "Playable",
+      "priority": "",
+      "mobile": "yes",
+      "categories": [
+        "Skill / action",
+        "Building",
+        "Endless"
+      ],
+      "ratings": {},
+      "comments": [],
+      "addedAt": "2026-12-28T22:37:19.727Z",
+      "addedBy": "Claude"
+    },
+    {
+      "id": "moles-in-disguise",
+      "title": "Moles in Disguise",
+      "url": "https://kallejandersson.github.io/molesindisguise/",
+      "releaseDate": "2026-12-28",
+      "description": "It is the morning of the garden show, and the moles are after your prize vegetables. They dress up as the postman, the baker and even Grandma's cat. Bop the moles and leave the real neighbours alone. The disguises get better every morning, so look for claws, pink noses and stolen carrots.",
+      "status": "Playable",
+      "priority": "",
+      "mobile": "yes",
+      "categories": [
+        "Skill / action",
+        "Search & find",
+        "Endless"
+      ],
+      "ratings": {},
+      "comments": [],
+      "addedAt": "2026-12-28T22:37:19.727Z",
+      "addedBy": "Claude"
+    },
+    {
+      "id": "pizza-landed",
+      "title": "The Pizza Has Landed",
+      "url": "https://kallejandersson.github.io/pizzalanded/",
+      "releaseDate": "2026-12-28",
+      "description": "Fly a pizza drone over a town by the sea and land it softly on roofs, balconies and boats before the pizza gets cold. Tilt too much or land too hard and the toppings slide off, and then the tip gets smaller. Look out for gusts of wind and hungry seagulls.",
+      "status": "Playable",
+      "priority": "",
+      "mobile": "yes",
+      "categories": [
+        "Skill / action",
+        "Cooking",
+        "Endless"
+      ],
+      "ratings": {},
+      "comments": [],
+      "addedAt": "2026-12-28T22:37:19.727Z",
+      "addedBy": "Claude"
+    },
+    {
+      "id": "sleepwalk-inn",
+      "title": "Sleepwalk Inn",
+      "url": "https://kallejandersson.github.io/sleepwalkinn/",
+      "releaseDate": "2026-12-28",
+      "description": "The guests of the hotel walk in their sleep, straight ahead, through holes in the floor and into lifts. Put out mattresses, ladders, ironing boards, folding screens, umbrellas and rugs so that each of them ends up in the bed with their own colour, without waking up. Props can be moved while they walk. Five wings with a new surprise in each, 30 nights and 6 expert nights, and a hotel of the day.",
+      "status": "Playable",
+      "priority": "",
+      "mobile": "yes",
+      "categories": [
+        "Puzzle",
+        "Strategy",
+        "Cozy"
+      ],
+      "ratings": {},
+      "comments": [],
+      "addedAt": "2026-12-28T22:37:19.727Z",
       "addedBy": "Claude"
     }
   ],
