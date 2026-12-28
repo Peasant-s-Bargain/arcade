@@ -85,14 +85,11 @@ window.PlayWithFriends = function (app) {
   // Your arcade, squad battles and King of the Hill in one place (Kalle, 26 Dec 2026: "one unified widget to not overload the startpage").
   // It is a row of buttons until one is tapped, and the one that was open last is open next time. A dot: something waits there.
   var LS_OWN = 'planner.own.open';
-  // When it is the player's turn in a duel that part is open by itself, until they tap a button here.
-  var tapped = false;
-  function openNow() { return !tapped && myTurn() ? 'duels' : lsGet(LS_OWN); }
-  function openOwn(id) { tapped = true; lsSet(LS_OWN, id); if (id) A.show('own'); renderOwn(); }
+  function openOwn(id) { lsSet(LS_OWN, id); if (id) A.show('own'); renderOwn(); }
   // Can this part be shown? list: from the mailbox, an older mailbox sends none. New players see it once they have played a game.
   function ownReady(list) { return !!list && (list.length > 0 || reached(STEP.own)); }
   function renderOwn() {
-    var bar = $('own-tabs'), open = openNow(), q = topSquad(), had = bar.contains(document.activeElement) && document.activeElement.getAttribute('aria-controls');
+    var bar = $('own-tabs'), open = lsGet(LS_OWN), q = topSquad(), had = bar.contains(document.activeElement) && document.activeElement.getAttribute('aria-controls');
     var parts = [
       ['myhall', '🕹️', 'Your arcade', ownReady(state.halls), hallNews() ? 'something new' : ''],
       ['squads', '⚔️', 'Squad battles', ownReady(state.squads), q && q.phase !== 'sent' ? squadNews(q) : '', true],
@@ -156,12 +153,32 @@ window.PlayWithFriends = function (app) {
   // r.duels: a line per duel that goes on or has just ended (duelLines in worker/duels.js); an older mailbox sends none, and then nothing shows.
   function takeDuels(r) { if (Array.isArray(r.duels)) state.duels = r.duels; }
   function duelsWaiting() { return (state.duels || []).filter(function (x) { return x.turn === 'you' || x.over; }); }
-  function myTurn() { return duelsWaiting().some(function (x) { return x.turn === 'you'; }); }
   function duelNews() {
     var all = duelsWaiting(), x = all[0], foe = x && (x.foe ? S.playerName(x.foe) : 'your friend');
     if (!x) return '';
     if (all.length > 1) return all.length + ' duels are waiting for you!';
     return x.turn ? 'Your turn against ' + foe + '!' : x.over === 'won' ? 'You won against ' + foe + '!' : 'Your duel against ' + foe + ' is over.';
+  }
+  // "Your turn!" on top of the page while a friend waits (Kalle, 28 Dec 2026: a widget in the arcade, never a notification outside it).
+  function renderTurn(d) {
+    var root = $('turn'), all = (state.duels || []).filter(function (x) { return x.turn === 'you'; }), x = all[0], key = JSON.stringify([all, d.games.length]);
+    if (root.getAttribute('data-duels') === key) return;
+    root.setAttribute('data-duels', key);
+    // At the top of the page: stay there. Otherwise the browser keeps the place of what is below and scrolls the new card out of sight.
+    if (x && root.hidden && window.scrollY < 60) {
+      var html = document.documentElement;
+      html.style.overflowAnchor = 'none';
+      window.scrollTo(0, 0);
+      setTimeout(function () { html.style.overflowAnchor = ''; }, 1000);
+    }
+    root.hidden = !x;
+    root.textContent = '';
+    if (!x) return;
+    var foe = x.foe ? S.playerName(x.foe) : 'your friend', g = x.game && S.findGame(d, x.game), name = g ? g.title : 'a game', many = all.length > 1;
+    root.appendChild(g && !many && pic(g) || el('span', { class: 'myhall-pic', 'aria-hidden': 'true', text: '🤺' }));
+    root.appendChild(el('p', {}, [el('b', { text: 'Your turn!' }), el('span', { text: many ? all.length + ' duels are waiting for you.'
+      : !x.game ? 'Pick the next game in your duel against ' + foe + '.' : x.ready ? foe + ' has played ' + name + '. You get the same board.' : 'You play ' + name + ' first' + (x.foe ? ' against ' + foe : '') + '.' })]));
+    root.appendChild(el('a', { class: 'btn primary shelf-link', href: P.GAMES + '/duel.html' + (many ? '' : '?duel=' + x.code), target: '_blank', rel: 'noopener', text: many ? 'See' : 'Play' }));
   }
   function renderDuels() {
     var root = $('duels'), all = state.duels || [], waiting = duelsWaiting(), news = duelNews();
@@ -177,6 +194,7 @@ window.PlayWithFriends = function (app) {
     renderHallNews();
     renderSquads();
     renderDuels();
+    renderTurn(d);
     renderOwn();
     var root = $('myhall'), list = state.halls;
     if (!ownReady(list)) return;
