@@ -37,26 +37,6 @@ function save(key, res) {
   return caches.open(CACHE).then(function (c) { return c.put(key, copy); }).catch(function () { /* full: never mind */ });
 }
 
-// "Your turn!" in a duel (js/push.js, worker/push.js in Peasant-s-Bargain/vp). A tap opens the arcade, with the duel on top.
-self.addEventListener('push', function (e) {
-  var m = {};
-  try { m = e.data.json(); } catch (err) { /* say something anyway: the browser demands it */ }
-  if (self.navigator.setAppBadge) self.navigator.setAppBadge().catch(function () {});
-  e.waitUntil(self.registration.showNotification(m.title || '🤺 Your turn!', {
-    body: m.body || 'A friend has played in your duel.', icon: 'icons/vb-192.png', tag: 'duel-' + (m.duel || ''), renotify: true, data: { duel: /^[0-9A-Z]{8}$/.test(m.duel) ? m.duel : '' }
-  }));
-});
-self.addEventListener('notificationclick', function (e) {
-  var duel = e.notification.data.duel;
-  e.notification.close();
-  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (all) {
-    var open = all.filter(function (c) { return c.url.split(/[?#]/)[0].replace(/index\.html$/, '') === self.registration.scope; })[0];
-    if (!open) return self.clients.openWindow('./?duel=' + duel);
-    open.postMessage({ type: 'vb-duel' });
-    return open.focus();
-  }));
-});
-
 self.addEventListener('fetch', function (e) {
   var req = e.request, url = req.url.split(/[?#]/)[0];
   if (req.method !== 'GET') return;
