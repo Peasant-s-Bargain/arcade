@@ -271,13 +271,6 @@
       ]
     },
     {
-      "id": "peak",
-      "label": "Hold the hill",
-      "icon": "⛰️",
-      "hidden": true,
-      "games": []
-    },
-    {
       "id": "cup",
       "label": "Weekly cup",
       "icon": "🏆",
