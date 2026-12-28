@@ -2,9 +2,12 @@
 // Everything is asked from the network first, so a new version always shows at once. Without a connection, or when
 // it takes more than WAIT, the copy kept from last time is used. The games are on another address and keep themselves
 // there (sw.js and shared/offline.js in the site repo).
+// The way back from a game (?back, from Mailbox.wayBack there) is quicker: the kept copy shows at once, and what the network
+// says is kept for the next time. A new version then shows one visit later, or at once when the page is opened or reloaded.
 'use strict';
 var CACHE = 'vb-arcade-1', WAIT = 3000;
 var THUMBS = 'https://kallejandersson.github.io/planner/thumbs/';
+var backUntil = 0; // the page that comes back asks for its files right after itself
 var slowUntil = 0; // after one slow answer the rest of the page doesn't wait too
 
 // The page, with all it loads, read from the page itself so there is no list to keep up to date.
@@ -46,12 +49,13 @@ self.addEventListener('fetch', function (e) {
     return;
   }
   if (url.indexOf(self.registration.scope) !== 0) return;
+  if (req.mode === 'navigate') backUntil = /[?&]back(#|$)/.test(req.url) || req.isHistoryNavigation ? Date.now() + 8000 : 0;
   if (/\/index\.html$/.test(url)) url = url.replace(/index\.html$/, '');
   var net = fetch(req).then(function (r) { return r.status === 200 ? save(url, r).then(function () { return r; }) : r; });
   e.waitUntil(net.catch(function () {}));
   e.respondWith(caches.match(url).then(function (had) {
     if (!had) return net;
-    if (Date.now() < slowUntil) return had;
+    if (Date.now() < Math.max(slowUntil, backUntil)) return had;
     return Promise.race([
       net.then(function (r) { return r.status >= 500 ? had : r; }, function () { return had; }),
       new Promise(function (done) { setTimeout(function () { slowUntil = Date.now() + 20000; done(had); }, WAIT); })
