@@ -275,9 +275,7 @@
       "label": "Hold the hill",
       "icon": "⛰️",
       "hidden": true,
-      "games": [
-        "little-big-bang"
-      ]
+      "games": []
     },
     {
       "id": "cup",
