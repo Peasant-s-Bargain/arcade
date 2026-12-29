@@ -469,7 +469,7 @@
   // The games tell what was played when (js/player.js), by their folder on the site.
 
   function folderOf(g) {
-    var m = /^https:\/\/kallejandersson\.github\.io\/([A-Za-z0-9_-]+)\/(?:index\.html)?$/.exec((g && g.url) || '');
+    var m = /^https:\/\/(?:kallejandersson\.github\.io|grannysarcade\.com)\/([A-Za-z0-9_-]+)\/(?:index\.html)?$/.exec((g && g.url) || '');
     return m ? m[1] : '';
   }
 

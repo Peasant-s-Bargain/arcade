@@ -15,8 +15,8 @@
 // "lb.name", "mb.cid", "lb.sent.<game>", "mb.last.<game>" (when it was last played, ms) and
 // "mb.daily.<game>" (days its daily was finished, newest first), "mb.week" (the week's finished dailies, for the
 // creature of the week, js/creatures.js), "mb.care" (how the creatures are doing); "lb.renamed" = a name changed here that the games
-// have not confirmed yet. On the games' own address (the internal copy) the storage is shared
-// and nothing needs handing over.
+// have not confirmed yet. Where the games are on the arcade's own address (`away` is false) the storage is shared
+// and nothing needs handing over; shared/mailbox.js there saves what the filters want to know.
 (function (root, factory) {
   if (typeof module !== 'undefined' && module.exports) module.exports = factory(require('./store.js'));
   else root.PlannerPlayer = factory(root.PlannerStore);
@@ -167,10 +167,10 @@
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } return null; }
 
   function comeBack() {
-    if (!away || window.VB_LEAVING) return;
+    if (window.VB_LEAVING) return;
     // "?back" is for sw.js: it answers from what is kept on the way back.
     if (location.search === '?back') window.history.replaceState(window.history.state, '', location.pathname + location.hash);
-    var out = ss(OUT), back = /^#vb=/.test(location.hash), m;
+    var out = ss(OUT), back = away && /^#vb=/.test(location.hash), m;
     if (back) {
       m = unpack(location.hash);
       window.history.replaceState(window.history.state, '', location.pathname + location.search);
@@ -224,8 +224,8 @@
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a || a.origin !== GAMES) return;
       a.target = '_self'; // never a new tab, wherever the link is. Who asks for one (Ctrl, the middle button) still gets it.
+      if (!(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && a.pathname !== location.pathname) { ss(OUT, String(Math.round(window.scrollY))); ss('vb.asked', null); }
       if (!away) return;
-      if (!(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) { ss(OUT, String(Math.round(window.scrollY))); ss('vb.asked', null); }
       var folder = S.folderOf({ url: a.origin + a.pathname });
       if (folder) { set('mb.last.' + folder, String(Date.now())); setTimeout(changed, 0); }
       if (a.hash || !api.name() || !CID.test(api.cid())) return;
@@ -233,7 +233,16 @@
       a.href = href + tag({ cid: api.cid(), name: api.name(), renamed: !!get('lb.renamed') }) + (V ? favTail(V.favs()) + V.tail(V.get()) : '');
       setTimeout(function () { a.setAttribute('href', href); }, 0);
     }, true);
-    if (!away) return;
+    // With the games on the same address everything is saved in one place. A page that the browser kept as it was only has to look
+    // again: these are the changes it would have heard of in another tab.
+    if (!away) {
+      window.addEventListener('pageshow', function (e) {
+        if (!e.persisted) return;
+        ss(OUT, null);
+        ['mb.favs', 'lb.name', 'mb.last.'].forEach(function (k) { window.dispatchEvent(new StorageEvent('storage', { key: k })); });
+      });
+      return;
+    }
     // Back to a page that the browser kept as it was.
     window.addEventListener('pageshow', function (e) { if (e.persisted && ss(OUT) !== null && !fetchNews()) ss(OUT, null); });
     window.addEventListener('message', function (e) {

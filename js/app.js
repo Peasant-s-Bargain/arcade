@@ -2814,7 +2814,7 @@
   ['online', 'offline'].forEach(function (ev) { window.addEventListener(ev, function () { if (state.user) render(); }); });
   window.addEventListener('online', retryPics);
   // Keeps the arcade itself on the phone (sw.js), on the players' address only.
-  if ('serviceWorker' in navigator && location.origin !== P.GAMES && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () { /* works without it */ });
+  if ('serviceWorker' in navigator && location.origin === PLAYERS && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () { /* works without it */ });
   window.addEventListener('storage', function (e) { 
     if (e.key === LS_PLAYER) renderPlayingAs();
     if (e.key === 'mb.favs' && state.user) { renderFavs(view()); paintHearts(); }
